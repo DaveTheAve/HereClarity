@@ -1,0 +1,26 @@
+name: Feature request
+description: Suggest an improvement without quietly turning one checkbox into an entire media framework.
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / goal
+      description: What are you trying to accomplish in HereSphere playback?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Quality / performance / compatibility tradeoffs
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

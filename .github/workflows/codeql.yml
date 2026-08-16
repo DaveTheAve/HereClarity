@@ -1,0 +1,30 @@
+name: CodeQL
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+    branches: ["main", "master"]
+  schedule:
+    - cron: "27 5 * * 3"
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  analyze-cpp:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: c-cpp
+          build-mode: manual
+      - name: Build Universal target
+        shell: pwsh
+        run: |
+          cmake --fresh --preset universal
+          .\tools\validate-shaders.ps1 -BuildDir .\build\universal
+          cmake --build --preset universal --parallel
+      - uses: github/codeql-action/analyze@v4

@@ -1,0 +1,99 @@
+name: Bug report
+description: Something broke, stopped enhancing, tinted the wrong thing, or ate frame time.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please sanitize logs before posting them. Do **not** upload private media, HereSphere executables/PAKs, NVIDIA SDK files, credentials, usernames, or private paths.
+        `HereClarity.status.json` and `HereClarity.log` are the most useful diagnostics.
+  - type: input
+    id: version
+    attributes:
+      label: HereClarity version
+      placeholder: 0.5.0-alpha
+    validations:
+      required: true
+  - type: input
+    id: exe_hash
+    attributes:
+      label: HereSphere Shipping EXE SHA-256
+      description: Use a hash only. Do not upload the executable.
+      placeholder: a3c4528a2c5b39dc2fcc8aa4b7f2f91f29881533bee7aeb497f6b0d05d8938fa
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU + driver
+      placeholder: RTX 3080 / NVIDIA 6xx.xx
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Video format
+      description: Resolution, codec/container, bit depth/HDR if known; no filename required.
+      placeholder: 5800x2900 HEVC 8-bit SDR MP4
+    validations:
+      required: true
+  - type: input
+    id: hmd
+    attributes:
+      label: HMD + runtime (if VR-specific)
+      placeholder: Quest 3 / SteamVR, or desktop-only
+  - type: dropdown
+    id: feature
+    attributes:
+      label: Feature
+      options:
+        - Auto / fallback
+        - Compression cleanup
+        - 50/50 / Difference / Flicker proof
+        - FidelityFX FSR 1
+        - FidelityFX CAS
+        - NVIDIA RTX VSR
+        - RTX Video HDR
+        - Control panel / hotkeys
+        - Loader / install / uninstall
+        - Controller / XInput compatibility
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+    validations:
+      required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: Sanitized HereClarity.status.json
+      render: json
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized HereClarity.log excerpt
+      description: Remove private paths/filenames if they matter to you. Usually the startup + video-detection/backend lines are enough.
+      render: text

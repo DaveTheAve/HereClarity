@@ -1,0 +1,21 @@
+/build/
+/out/
+/dist/
+.vs/
+.idea/
+*.user
+*.suo
+*.VC.db
+*.VC.VC.opendb
+*.log
+*.status.json
+third_party/RTXVideoSDK/*
+!third_party/RTXVideoSDK/README.md
+
+# Python/tooling caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+

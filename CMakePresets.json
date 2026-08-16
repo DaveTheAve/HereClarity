@@ -1,0 +1,31 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "universal",
+      "displayName": "Universal build (Cleanup / FSR 1 / CAS)",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/build/universal",
+      "cacheVariables": {
+        "HCLR_WITH_NVIDIA_SDK": "OFF"
+      }
+    },
+    {
+      "name": "rtx",
+      "displayName": "RTX build (VSR / HDR + Universal fallback)",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/build/rtx",
+      "cacheVariables": {
+        "HCLR_WITH_NVIDIA_SDK": "ON",
+        "RTX_VIDEO_SDK_DIR": "${sourceDir}/third_party/RTXVideoSDK"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "universal", "configurePreset": "universal", "configuration": "Release" },
+    { "name": "rtx", "configurePreset": "rtx", "configuration": "Release" }
+  ]
+}

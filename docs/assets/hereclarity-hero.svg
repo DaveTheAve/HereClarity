@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+  <title id="title">HereClarity</title>
+  <desc id="desc">Zero-transcode video clarity for HereSphere with cleanup, RTX VSR, FSR and CAS.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080b11"/>
+      <stop offset="0.55" stop-color="#10182a"/>
+      <stop offset="1" stop-color="#08171c"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7e5cff"/>
+      <stop offset="1" stop-color="#34cfff"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-100%" width="160%" height="300%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="360" rx="28" fill="url(#bg)"/>
+  <path d="M48 292 C310 190 510 334 752 218 S1080 124 1232 196" fill="none" stroke="#34cfff" stroke-opacity=".15" stroke-width="4"/>
+  <rect x="56" y="58" width="482" height="12" rx="6" fill="url(#accent)" filter="url(#glow)" opacity=".8"/>
+  <text x="58" y="140" fill="#f3f5fb" font-family="Segoe UI, Arial, sans-serif" font-size="70" font-weight="700">HereClarity</text>
+  <text x="60" y="186" fill="#aeb8cf" font-family="Segoe UI, Arial, sans-serif" font-size="25">Real-time clarity. Original media untouched.</text>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600">
+    <rect x="60" y="230" width="208" height="52" rx="26" fill="#191f2e" stroke="#343e59"/>
+    <text x="164" y="263" text-anchor="middle" fill="#e7eafd">Compression Cleanup</text>
+    <rect x="286" y="230" width="144" height="52" rx="26" fill="#191f2e" stroke="#343e59"/>
+    <text x="358" y="263" text-anchor="middle" fill="#e7eafd">RTX VSR</text>
+    <rect x="448" y="230" width="122" height="52" rx="26" fill="#191f2e" stroke="#343e59"/>
+    <text x="509" y="263" text-anchor="middle" fill="#e7eafd">FSR 1</text>
+    <rect x="588" y="230" width="118" height="52" rx="26" fill="#191f2e" stroke="#343e59"/>
+    <text x="647" y="263" text-anchor="middle" fill="#e7eafd">CAS</text>
+    <rect x="724" y="230" width="210" height="52" rx="26" fill="#101f22" stroke="#2f6b6f"/>
+    <text x="829" y="263" text-anchor="middle" fill="#9feaf2">50/50 + Heatmap</text>
+  </g>
+  <g transform="translate(1000 68)">
+    <rect x="0" y="0" width="208" height="118" rx="22" fill="#121824" stroke="#35425b"/>
+    <rect x="22" y="24" width="164" height="70" rx="12" fill="#0b0f16"/>
+    <path d="M38 74 L62 57 L82 68 L108 42 L138 62 L170 37" fill="none" stroke="url(#accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="170" cy="37" r="6" fill="#34cfff"/>
+  </g>
+</svg>

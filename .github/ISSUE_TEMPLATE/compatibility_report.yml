@@ -1,0 +1,44 @@
+name: Compatibility report
+description: Report a HereSphere build, GPU, codec, or HMD/runtime combination that works or fails.
+title: "[Compatibility]: "
+labels: [compatibility]
+body:
+  - type: input
+    id: version
+    attributes: {label: HereClarity version, placeholder: 0.5.0-alpha}
+    validations: {required: true}
+  - type: input
+    id: hash
+    attributes: {label: HereSphere Shipping EXE SHA-256}
+    validations: {required: true}
+  - type: input
+    id: gpu
+    attributes: {label: GPU + driver}
+    validations: {required: true}
+  - type: input
+    id: source
+    attributes: {label: Video resolution / codec / bit depth / HDR}
+    validations: {required: true}
+  - type: input
+    id: display
+    attributes: {label: Desktop / HMD + runtime, placeholder: Desktop, or Quest 3 / SteamVR}
+    validations: {required: true}
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options: [Works, Partially works, Does not work, Crash]
+    validations: {required: true}
+  - type: checkboxes
+    id: verified
+    attributes:
+      label: What did you verify?
+      options:
+        - label: Red Path Test affects only video
+        - label: 50/50 proof works across video switches
+        - label: Compression cleanup visibly changes the video
+        - label: RTX VSR is the active backend
+        - label: Performance remains usable
+  - type: textarea
+    id: notes
+    attributes: {label: Notes / sanitized status excerpt}

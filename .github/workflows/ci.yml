@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  repository-hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Validate source-only repository hygiene
+        run: python tools/validate-source.py
+
+  windows-universal:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Validate source
+        run: python tools/validate-source.py
+      - name: Configure Universal build
+        run: cmake --fresh --preset universal
+      - name: Validate HLSL shaders
+        shell: pwsh
+        run: .\tools\validate-shaders.ps1 -BuildDir .\build\universal
+      - name: Build Release configuration
+        run: cmake --build --preset universal --parallel
+      - name: Verify expected local-build outputs
+        shell: pwsh
+        run: |
+          if (-not (Test-Path .\build\universal\bin\Release\xinput1_3.dll)) { throw 'xinput1_3.dll missing' }
+          if (-not (Test-Path .\build\universal\bin\Release\HereClarityConfig.exe)) { throw 'HereClarityConfig.exe missing' }
+          if (-not (Test-Path .\build\universal\bin\Release\HereClarity.shaders)) { throw 'HereClarity.shaders missing' }
